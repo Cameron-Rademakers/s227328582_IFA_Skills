@@ -1,0 +1,17 @@
+---
+- hosts: webservers
+
+  tasks:
+  - name: Create Dockerfile
+    copy:
+      dest: '/home/devasc/Documents/227328582/Dockerfile'
+      content: |
+        FROM httpd:2.4-alpine
+        COPY ./index.html /usr/local/apache2/htdocs/
+        EXPOSE 80
+        CMD ["httpd-foreground"]
+      mode: '0644'
+  - name: Build Dockerfile
+    command: docker build -t website /home/devasc/Documents/227328582
+  - name: Run Dockerfile
+    command: docker run -t -d -p 8080:80 --name my website
